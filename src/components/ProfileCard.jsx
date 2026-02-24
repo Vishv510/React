@@ -1,6 +1,6 @@
 
-function AvatarComponent() {
-    const imgUrl = "https://wallpapers.com/images/hd/blank-default-pfp-wue0zko1dfxs9z2c.jpg";
+function AvatarComponent({url}) {
+    const imgUrl = url ?? "https://wallpapers.com/images/hd/blank-default-pfp-wue0zko1dfxs9z2c.jpg";
     return (
         <img 
             src= {imgUrl}
@@ -15,9 +15,9 @@ function AvatarComponent() {
     )
 }
 
-function UserInfoComponent() {
-    const fullName = "Vishv Moradiya";
-    const userName = "vish_mor";
+function UserInfoComponent({name, fullNAME}) {
+    const fullName = fullNAME ?? "Vishv Moradiya";
+    const userName = name ?? "vish_mor";
     const bio = "learner";
 
     return <div style={{textAlign:"center",padding:"10px"}}>
@@ -38,9 +38,9 @@ function UserInfoComponent() {
     </div>
 }
 
-function Stats() {
-  const followers = 1250;
-  const following = 320;
+function Stats({Followers, Following}) {
+  const followers = Followers ?? 1250;
+  const following = Following ?? 320;
 
   return (
     <div
@@ -62,14 +62,14 @@ function Stats() {
   );
 }
 
-export default function ProfileCard ( ){
+export default function ProfileCard ({person}){
     return  <>
         <div style={{ display: "flex", justifyContent: "space-around"}}>
                 
-                <AvatarComponent />
+                <AvatarComponent url= {person?.profileImg}/>
                 <div style={{ border:"2px solid gray", width:"100%" }}>
-                    <UserInfoComponent />
-                    <Stats />
+                    <UserInfoComponent name={person?.name}  fullNAME={person?.fullName} />
+                    <Stats Followers={person?.follower} Following={person?.following}/>
                 </div>
         </div>
         <br />
