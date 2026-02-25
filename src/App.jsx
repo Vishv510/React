@@ -1,4 +1,5 @@
 import './App.css'
+import ParentTodos from './components/5/ParentTodoList';
 import Accordion from './components/Accordion';
 import AddTask from './components/AddTask';
 import BioComponent from './components/BioComponent'
@@ -17,12 +18,12 @@ import { TasksProvider } from './components/TasksContext';
 import TodoList from './components/TodoList';
 
 function App() {
-  const user1 = {name : "user1", profileImg: "https://static.vecteezy.com/system/resources/previews/009/952/572/original/male-profile-picture-vector.jpg", fullName: "User1 Fullname", follower: 234, following:100};
-  const user2 = {name : "user1", profileImg: "https://image.lexica.art/full_jpg/8f87cbeb-233e-42b7-9822-241444d591b1", fullName: "User2 Fullname", follower: 345, following:1000};
+  // const user1 = {name : "user1", profileImg: "https://static.vecteezy.com/system/resources/previews/009/952/572/original/male-profile-picture-vector.jpg", fullName: "User1 Fullname", follower: 234, following:100};
+  // const user2 = {name : "user1", profileImg: "https://image.lexica.art/full_jpg/8f87cbeb-233e-42b7-9822-241444d591b1", fullName: "User2 Fullname", follower: 345, following:1000};
 
   return (
     <>
-      <div>
+      {/* <div>
             1.1 Your First Component & Component Architecture 
           <ProfileCard />
           <br />
@@ -111,6 +112,15 @@ function App() {
       <div>
         4.4 Custom Hooks: Reusing Stateful logic
         <NavigationSystem />
+      </div> */}
+      
+      <div>
+        {/*memo => React.Memo(component) => if new prop come that time this render else no /// 
+        // useMemo(function(){}, []) => it is use for memorize only value, 
+        // useCallback(function, []) => it is use for memorize function   
+        */}
+        5.1 -5.4 memo, useMemo, and useCallback
+        <ParentTodos />
       </div>
     </>
   )
