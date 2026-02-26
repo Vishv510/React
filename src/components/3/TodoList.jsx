@@ -1,5 +1,9 @@
 import { useReducer, useState } from "react";
 
+const initialTodos = [
+    { id: 1, text: 'Learn React', done: false },
+]
+
 function reducer(state, action){
     switch (action.type){
         case "added":
@@ -24,10 +28,6 @@ function reducer(state, action){
             return state;
     }
 }
-
-const initialTodos = [
-    { id: 1, text: 'Learn React', done: false },
-]
 
 export default function TodoList(){
     const [cnt, setCnt] = useState(2);

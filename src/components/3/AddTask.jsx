@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useTasksDispatch } from './TasksContext'
+import { useTasksDispatch } from './hooks/useTask'
 
 export default function AddTask() {
   const [text, setText] = useState('')

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useTasks, useTasksDispatch } from './TasksContext'
+import { useTasks, useTasksDispatch } from './hooks/useTask'
 
 export default function TaskList() {
   const tasks = useTasks()

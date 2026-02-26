@@ -1,11 +1,9 @@
-import {  useCallback, useState } from "react";
-import { todos } from "./todos";
+import {  useCallback, useMemo, useState } from "react";
 import ChildTodo from "./ChildTodo";
-
-
+import {TODOS} from "./todos";
 
 export default function ParentTodos () {
-    let [Todos,setTodos] = useState(todos);
+    const [todos,setTodos] = useState(TODOS);
     const [query, setQuery] = useState(""); 
 
     // useEffect(() => {
@@ -16,6 +14,7 @@ export default function ParentTodos () {
     //     return () => clearInterval(intervel); 
     // },[])
 
+    // without useCallback ,useMemo take time to load
     // function onToggle(id) {
     //     setTodos(prev => 
     //         prev.map(t => 
@@ -26,12 +25,18 @@ export default function ParentTodos () {
 
 
     const onToggle = useCallback((id) => {
-        setTodos(prev => 
-            prev.map(t => 
-                t.id === id ? { ...t, completed: !t.completed} : t
+        setTodos(prevTodos => 
+            prevTodos.map(todo => 
+                todo.id === id ? { ...todo, completed: !todo.completed} : todo
             )
         )
     }, []);
+
+    const filterTodos = useMemo(() => {
+        return todos.filter(todo => 
+            todo.text.toLowerCase().includes(query.toLowerCase())
+        )
+    }, [todos, query]);
 
     return (<>
     <div>
@@ -43,7 +48,7 @@ export default function ParentTodos () {
         />
     </div>
         <ul>
-            {Todos.map((todo) => 
+            {filterTodos.map(todo => 
                 <li key={todo.id}>
                     <ChildTodo  todoData={todo} onToggle={onToggle}/>
                 </li>

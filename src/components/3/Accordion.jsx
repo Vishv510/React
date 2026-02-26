@@ -1,5 +1,13 @@
 import { useState } from "react"
 
+const TITLE_DATA = [{
+    title: "title 1",
+    content: "this is content 1 part"
+},{
+    title: "title 2",
+    content: "this is content 2 part"
+}]
+
 function Panel({isActive, onShow, data, ind}){
 
     return (<div>
@@ -14,16 +22,9 @@ function Panel({isActive, onShow, data, ind}){
 
 export default function Accordion(){
     const [active, setActive] = useState(0);
-    const data = [{
-        title: "title 1",
-        content: "this is content 1 part"
-    },{
-        title: "title 2",
-        content: "this is content 2 part"
-    }];
 
     return <div>
-        <Panel isActive={active === 0} onShow={() =>setActive(0)} data={data} ind={0}/>
-        <Panel isActive={active === 1} onShow={() =>setActive(1)} data={data} ind={1}/>
+        <Panel isActive={active === 0} onShow={() =>setActive(0)} data={TITLE_DATA} ind={0}/>
+        <Panel isActive={active === 1} onShow={() =>setActive(1)} data={TITLE_DATA} ind={1}/>
     </div>
 }

@@ -3,10 +3,10 @@ import ClockComponent from "./Clock"
 
 export default function ParentClock() {
     
-    const [fg, setFg] = useState(true);
+    const [show, setShow] = useState(true);
     return (<>
-        <button onClick={() => setFg(!fg)}>Clock</button>
+        <button onClick={() => setShow(!show)}>Clock</button>
 
-        {fg && <ClockComponent />}
+        {show && <ClockComponent />}
     </>)
 }

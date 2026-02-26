@@ -1,7 +1,9 @@
 import { useState } from "react";
 
+const FIX_PERSON_DATA = { firstName: 'Barbara', lastName: 'Hepworth', email: 'bhepworth@react.com' };
+
 export default function PersonForm(){
-    const [person, setPerson] = useState({ firstName: 'Barbara', lastName: 'Hepworth', email: 'bhepworth@react.com' });
+    const [person, setPerson] = useState(FIX_PERSON_DATA);
 
     function handleChange(e){
         setPerson({

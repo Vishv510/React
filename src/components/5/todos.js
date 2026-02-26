@@ -1,4 +1,4 @@
-export const todos = [
+export const TODOS = [
   { id: 1, text: "Buy groceries", completed: false },
   { id: 2, text: "Walk the dog", completed: true },
   { id: 3, text: "Finish React project", completed: false },

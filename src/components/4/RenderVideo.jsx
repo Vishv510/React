@@ -1,5 +1,7 @@
 import { useRef } from "react"
 
+const VIDEOURL = "https://www.w3schools.com/html/movie.mp4";
+
 export default function VideoComponent(){
     const videoRef = useRef(null);
 
@@ -12,7 +14,7 @@ export default function VideoComponent(){
     }
 
     return (<div>                   
-        <video ref={videoRef} src="https://www.w3schools.com/html/movie.mp4" allow="autoplay; encrypted-media"> </video>
+        <video ref={videoRef} src={VIDEOURL} allow="autoplay; encrypted-media"> </video>
         <button onClick={handlePlay}>Play</button>
         <button onClick={handlePause}>Pause</button>
     </div>)

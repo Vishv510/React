@@ -1,10 +1,12 @@
 import { useState } from "react"
 
+const DATA_ARRAY = [
+    { id: 0, name: 'Marie Curie' }, 
+    { id: 1, name: 'Albert Einstein' }
+];
+
 export default function RenderList(){
-    const [data, setData] = useState([
-        { id: 0, name: 'Marie Curie' }, 
-        { id: 1, name: 'Albert Einstein' }
-    ]);
+    const [data, setData] = useState(DATA_ARRAY);
 
     const [cnt, setCnt] = useState(3);
 

@@ -25,8 +25,8 @@ export default function RequestTracker(){
 
     return (<>
         <h1>Pending value: {pending}</h1>
-        <button onClick={handleBuy}>Buy old</button> <br />
+        <button onClick={handleBuy}>Buy old +1</button> <br />
         <button onClick={handleSell}>Sell</button>
-        <button onClick={handleBuyUpdate}>Buy update</button>
+        <button onClick={handleBuyUpdate}>Buy update +3</button>
     </>)
 } 

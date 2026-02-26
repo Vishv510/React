@@ -1,14 +1,12 @@
-import { createContext, useContext, useReducer } from "react";
+import { useReducer } from "react";
+import { TaskContext, TasksDispatchContext } from "./TaskContext";
 
-export const TaskContext = createContext(null); // for State context
-export const TasksDispatchContext = createContext(null); // for reducer function
-
-
+//defien reducer function 
 function tasksReducer(state, action) {
     switch (action.type) {
         case 'added':
             return [...state, {
-                id: Date.now(),
+                id: crypto.randomUUID(), //better then Data.now() to assign ID; 
                 text:action.text,
                 done: false
             }]
@@ -27,8 +25,8 @@ function tasksReducer(state, action) {
 }
 
 const initialTasks = [
-  { id: 1, text: 'Learn React', done: false },
-  { id: 2, text: 'Build a project', done: false },
+  { id: crypto.randomUUID(), text: 'Learn React', done: false },
+  { id: crypto.randomUUID(), text: 'Build a project', done: false },
 ]
 
 export function TasksProvider ({children}) {
@@ -42,12 +40,4 @@ export function TasksProvider ({children}) {
             </TasksDispatchContext.Provider>
         </TaskContext.Provider>
     )
-}
-
-export function useTasks(){
-    return useContext(TaskContext);
-}
-
-export function useTasksDispatch() {
-    return useContext(TasksDispatchContext);
 }

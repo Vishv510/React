@@ -1,6 +1,10 @@
 
+const IMAGEURL = "https://wallpapers.com/images/hd/blank-default-pfp-wue0zko1dfxs9z2c.jpg";
+const FULLNAME = "Vishv Moradiya";
+const USER_NAME = "vish_mor";
+
 function AvatarComponent({url}) {
-    const imgUrl = url ?? "https://wallpapers.com/images/hd/blank-default-pfp-wue0zko1dfxs9z2c.jpg";
+    const imgUrl = url ?? IMAGEURL;
     return (
         <img 
             src= {imgUrl}
@@ -16,8 +20,8 @@ function AvatarComponent({url}) {
 }
 
 function UserInfoComponent({name, fullNAME}) {
-    const fullName = fullNAME ?? "Vishv Moradiya";
-    const userName = name ?? "vish_mor";
+    const fullName = fullNAME ?? FULLNAME;
+    const userName = name ?? USER_NAME;
     const bio = "learner";
 
     return <div style={{textAlign:"center",padding:"10px"}}>
